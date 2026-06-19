@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzum Market Savdo Kursi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --grape:    #6B21A8;
+      --grape-mid:#8B3FC8;
+      --grape-lt: #C084FC;
+      --gold:     #F59E0B;
+      --cream:    #FDF8FF;
+      --dark:     #1A0830;
+      --muted:    #6B7280;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(26, 8, 48, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 5%;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 1.3rem;
+      color: var(--grape-lt);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--gold); }
+    nav a.cta-nav {
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 700; font-size: .85rem;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    nav a.cta-nav:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1A0830 0%, #3B0764 55%, #6B21A8 100%);
+      padding: 90px 5% 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(192,132,252,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,158,11,.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.1; color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--gold), #FBBF24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: rgba(255,255,255,.75);
+      font-size: 1.1rem; max-width: 560px; margin: 0 auto 44px;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      padding: 15px 36px; border-radius: 8px;
+      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 20px rgba(245,158,11,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,.45); }
+    .btn-secondary {
+      background: rgba(255,255,255,.1); color: var(--white);
+      border: 1px solid rgba(255,255,255,.3);
+      font-weight: 600; font-size: 1rem;
+      padding: 15px 30px; border-radius: 8px;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.18); }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--dark);
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    }
+    .stat {
+      flex: 1 1 160px;
+      text-align: center; padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 2rem;
+      color: var(--gold);
+    }
+    .stat-label { color: rgba(255,255,255,.55); font-size: .82rem; margin-top: 4px; }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 72px 5%; }
+    .section-label {
+      text-transform: uppercase; letter-spacing: 2px; font-size: .72rem;
+      font-weight: 700; color: var(--grape-mid);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.4rem);
+      line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); max-width: 540px; font-size: .97rem; }
+
+    /* ── MODULES ── */
+    .modules { background: var(--white); }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px; margin-top: 44px;
+    }
+    .module-card {
+      border: 1.5px solid #EDE9F7;
+      border-radius: 12px; padding: 24px 22px;
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--cream);
+    }
+    .module-card:hover {
+      border-color: var(--grape-lt);
+      box-shadow: 0 4px 24px rgba(107,33,168,.1);
+    }
+    .module-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--grape), var(--grape-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
+    }
+    .module-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem; margin-bottom: 6px;
+    }
+    .module-card p { font-size: .87rem; color: var(--muted); }
+
+    /* ── TARIFFS ── */
+    .tariffs { background: linear-gradient(160deg, #1A0830 0%, #3B0764 100%); }
+    .tariffs .section-label { color: var(--grape-lt); }
+    .tariffs .section-title { color: var(--white); }
+    .tariffs .section-sub { color: rgba(255,255,255,.6); }
+    .tariff-cards {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      margin-top: 48px; align-items: flex-start; justify-content: center;
+    }
+    .tariff {
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 36px 30px;
+      flex: 1 1 280px; max-width: 360px;
+      transition: transform .2s;
+    }
+    .tariff:hover { transform: translateY(-4px); }
+    .tariff.vip {
+      background: linear-gradient(145deg, rgba(107,33,168,.45), rgba(59,7,100,.6));
+      border-color: var(--gold);
+      position: relative;
+    }
+    .tariff.vip::before {
+      content: '⭐ TAVSIYA ETILADI';
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--dark);
+      font-size: .7rem; font-weight: 800; letter-spacing: 1px;
+      padding: 4px 16px; border-radius: 100px; white-space: nowrap;
+    }
+    .tariff-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 1.1rem; color: var(--white); margin-bottom: 8px;
+    }
+    .tariff-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 2.4rem;
+      color: var(--gold); line-height: 1;
+    }
+    .tariff-price span { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,.5); }
+    .tariff-divider { border: none; border-top: 1px solid rgba(255,255,255,.1); margin: 22px 0; }
+    .tariff ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .tariff ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .88rem; color: rgba(255,255,255,.8);
+    }
+    .tariff ul li::before { content: '✔'; color: var(--grape-lt); flex-shrink: 0; margin-top: 1px; }
+    .tariff.vip ul li::before { color: var(--gold); }
+    .tariff .btn-enroll {
+      display: block; text-align: center; margin-top: 30px;
+      background: rgba(255,255,255,.12); color: var(--white);
+      border: 1px solid rgba(255,255,255,.25);
+      font-weight: 700; padding: 14px; border-radius: 8px;
+      text-decoration: none; transition: background .2s;
+    }
+    .tariff.vip .btn-enroll { background: var(--gold); color: var(--dark); border-color: transparent; }
+    .tariff .btn-enroll:hover { opacity: .9; }
+
+    /* ── WHY ── */
+    .why { background: var(--white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px; margin-top: 44px;
+    }
+    .why-card {
+      background: var(--cream);
+      border-radius: 12px; padding: 26px 22px;
+      border-left: 4px solid var(--grape);
+    }
+    .why-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .why-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .97rem; margin-bottom: 6px;
+    }
+    .why-card p { font-size: .85rem; color: var(--muted); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(90deg, var(--grape) 0%, #9333EA 100%);
+      text-align: center; padding: 64px 5%;
+    }
+    .cta-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--white); margin-bottom: 16px;
+    }
+    .cta-banner p { color: rgba(255,255,255,.8); margin-bottom: 36px; font-size: 1rem; }
+    .contact-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .contact-row a {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--grape);
+      font-weight: 700; font-size: .95rem;
+      padding: 14px 28px; border-radius: 8px;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .contact-row a:hover { opacity: .88; }
+    .contact-row a.tg { background: #229ED9; color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      text-align: center; padding: 28px 5%;
+      color: rgba(255,255,255,.35); font-size: .8rem;
+    }
+    footer span { color: var(--grape-lt); }
+
+    @media (max-width: 600px) {
+      .tariff-cards { flex-direction: column; align-items: center; }
+      .tariff { max-width: 100%; }
+      .stat { flex: 1 1 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">UZUM <span>SAVDO</span></div>
+  <a class="cta-nav" href="https://t.me/Shukran2313" target="_blank">Ro'yxatdan o'tish</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎓 Professional Kurs · 2 Oy</div>
+  <h1>Uzum Market'da<br/><em>Muvaffaqiyatli Savdo</em><br/>qilishni o'rgan</h1>
+  <p>Noldan professional sotuvchigacha — nazariy va amaliy darslar, jonli ustoz nazorati va umrbod kirish.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="https://t.me/Shukran2313" target="_blank">Kursga yozilish</a>
+    <a class="btn-secondary" href="#modules">Dasturni ko'rish</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">2 oy</div><div class="stat-label">Kurs davomiyligi</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Darslar umrbod</div></div>
+  <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Optom magazin linki</div></div>
+  <div class="stat"><div class="stat-num">Jonli</div><div class="stat-label">Ustoz darslar</div></div>
+</div>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+  <div class="section-label">Kurs Dasturi</div>
+  <div class="section-title">Nima o'rganasiz?</div>
+  <p class="section-sub">Har bir mavzu amaliy topshiriqlar va kurator nazorati bilan mustahkamlanadi.</p>
+
+  <div class="modules-grid">
+    <div class="module-card">
+      <div class="module-icon">🏪</div>
+      <h3>Uzumda Savdo Tartibi</h3>
+      <p>Platformada savdo qilishning asosiy qoidalari va bosqichlari.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📦</div>
+      <h3>FBO · FBS · DBS Tizimlari</h3>
+      <p>Uch xil yetkazib berish modelini tushunish va tanlash.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Tovar Analiz va Unit Ekonomika</h3>
+      <p>Tovar tanlash, litr hisob-kitob va foydalilikni baholash.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🇨🇳</div>
+      <h3>Xitoy Fabrikalar bilan Ishlash</h3>
+      <p>$1–$6 kargo bilan Xitoydan sifatli tovar import qilish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📄</div>
+      <h3>Hujjatlarni Tayyorlash</h3>
+      <p>Savdo uchun barcha kerakli hujjatlar va ro'yxatdan o'tish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🛒</div>
+      <h3>Do'kon Ochish</h3>
+      <p>Uzum Seller saytida do'kon ochish va sozlash.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🖼️</div>
+      <h3>Tovar Kartochkasi va Rasm</h3>
+      <p>Sotuvchi kartochkalar yaratish, infografik va AI rasmlar.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🔓</div>
+      <h3>Bloklangan Tovarni Ochish</h3>
+      <p>Blokka tushgan mahsulotlarni tiklashning ishlaydi bo'lgan usullari.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🤖</div>
+      <h3>AI va Canva bilan Ishlash</h3>
+      <p>ChatGPT va Canva orqali professional rasm va prompt yaratish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📦</div>
+      <h3>Tovarni Upakovka Qilish</h3>
+      <p>To'g'ri qadoqlash qoidalari va standartlari.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🗺️</div>
+      <h3>Viloyatdan Turib Ishlash</h3>
+      <p>Respublika bo'yicha istalgan joydan onlayn savdo yuritish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📣</div>
+      <h3>Marketing va Reklama</h3>
+      <p>Boost, reklama yoqish va tabiiy yo'llar bilan sotuvni oshirish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">⭐</div>
+      <h3>Do'kon Reytingini Ko'tarish</h3>
+      <p>Menejerlik ishi va do'kon samaradorligini oshirish.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🧑‍🏫</div>
+      <h3>Jonli Darslar va Kurator</h3>
+      <p>Ustoz tomonidan jonli darslar va doimiy kurator nazorati.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="section-label">Afzalliklar</div>
+  <div class="section-title">Nima uchun bu kurs?</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon">♾️</div>
+      <h4>Darslar Umrbod</h4>
+      <p>Barcha video darslar sizda abadiy saqlanadi — qayta ko'rib chiqing, istalgan payt.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🧑‍💼</div>
+      <h4>Doimiy Kurator</h4>
+      <p>Kurs davomida va keyin ham savollaringizga javob beruvchi shaxsiy kurator.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">⚡</div>
+      <h4>Nazariya + Amaliyot</h4>
+      <p>Har bir dars haqiqiy amaliy topshiriq bilan mustahkamlanadi.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🏷️</div>
+      <h4>2 Oy YATT Tekin</h4>
+      <p>VIP tarifda 2 oy soliq to'lamay YATT dan tekin foydalanish imkoniyati.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🔗</div>
+      <h4>100+ Optom Manba</h4>
+      <p>O'zbekistondagi 100 ga yaqin optom tovar sotuvchi magazinlar kontakti.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🎁</div>
+      <h4>Xitoy Kurs Bonusi</h4>
+      <p>VIP tarifda Xitoydan zakaz urish kursi va darsligi bepul sovg'a.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section class="tariffs" id="tariffs">
+  <div class="section-label">Narxlar</div>
+  <div class="section-title" style="color:#fff">Tarifni Tanlang</div>
+  <p class="section-sub">Ikki tarifdan o'zingizga mosini tanlang va hoziroq boshlang.</p>
+
+  <div class="tariff-cards">
+    <!-- ODDIY -->
+    <div class="tariff">
+      <div class="tariff-name">Oddiy Tarif</div>
+      <div class="tariff-price">250,000 <span>so'm</span></div>
+      <hr class="tariff-divider"/>
+      <ul>
+        <li>Barcha asosiy dars modullari</li>
+        <li>Uzumda savdo va FBO/FBS/DBS</li>
+        <li>Tovar analiz va unit ekonomika</li>
+        <li>Tovar kartochkasi va rasm tayyorlash</li>
+        <li>Marketing va reklama darslari</li>
+        <li>Do'kon reytingini ko'tarish</li>
+        <li>Jonli darslar (ustoz tomonidan)</li>
+        <li>Darslar umrbod saqlanadi</li>
+        <li>Doimiy kurator nazorati</li>
+      </ul>
+      <a class="btn-enroll" href="https://t.me/Shukran2313" target="_blank">Yozilish → @Shukran2313</a>
+    </div>
+
+    <!-- VIP -->
+    <div class="tariff vip">
+      <div class="tariff-name">VIP Tarif</div>
+      <div class="tariff-price">550,000 <span>so'm</span></div>
+      <hr class="tariff-divider"/>
+      <ul>
+        <li>Barcha Oddiy tarif imkoniyatlari</li>
+        <li>2 oy YATT — soliqsiz bepul foydalanish</li>
+        <li>Xitoydan zakaz urish kursi (tekin)</li>
+        <li>100 ga yaqin o'zbek optom magazin linki va kontakti</li>
+        <li>Dona bilan ham ishlaydigan yetkazuvchilar</li>
+        <li>Shaxsiy VIP kurator nazorati</li>
+        <li>Kengaytirilgan amaliy topshiriqlar</li>
+      </ul>
+      <a class="btn-enroll" href="https://t.me/Shukran2313" target="_blank">VIP ga Yozilish</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Savdo boshlashga tayyormisiz?</h2>
+  <p>Hoziroq bog'laning — o'rinlar cheklangan!</p>
+  <div class="contact-row">
+    <a class="tg" href="https://t.me/Shukran2313" target="_blank">
+      ✈️ Telegram: @Shukran2313
+    </a>
+    <a href="tel:+998944419911">
+      📞 +998 94 441 99 11
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Uzum Savdo Kursi &nbsp;·&nbsp; Barcha huquqlar himoyalangan &nbsp;·&nbsp; <span>@Shukran2313</span></p>
+</footer>
+
+</body>
+</html>
